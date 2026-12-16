@@ -12,6 +12,12 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
+      - name: Unpack source archive
+        run: |
+          if [ -f PulseStudio-v0.2-source.zip ]; then
+            unzip -o PulseStudio-v0.2-source.zip
+          fi
+
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
